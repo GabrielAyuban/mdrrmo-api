@@ -105,7 +105,7 @@ $savedPhotoAbsolute = null; // so we can clean up if the insert fails
 
 try {
 
-    require_once _DIR_ . '/../../../src/db_connection.php';
+    require_once __DIR__ . '/../../../src/db_connection.php';
 
     if (!function_exists('getDatabaseConnection')) {
         throw new RuntimeException('Database connection helper was not loaded.');
@@ -130,9 +130,12 @@ try {
     $emergencyType = trim((string)($input['emergency_type'] ?? ''));
     $description   = trim((string)($input['description'] ?? ''));
     $personsRaw    = $input['persons_affected'] ?? null;
-    $latitudeRaw   = $input['latitude'] ?? null;
-    $longitudeRaw  = $input['longitude'] ?? null;
-    $accuracyRaw   = $input['gps_accuracy'] ?? null;
+
+    // NOTE: field names below now match what emergency.js actually sends:
+    // gps_latitude, gps_longitude, gps_accuracy_meters (not latitude/longitude/gps_accuracy)
+    $latitudeRaw   = $input['gps_latitude'] ?? null;
+    $longitudeRaw  = $input['gps_longitude'] ?? null;
+    $accuracyRaw   = $input['gps_accuracy_meters'] ?? null;
 
     $allowedTypes = [
         'Flood',
@@ -283,7 +286,7 @@ try {
     $photoSaved = false;
 
     if ($photoBytes !== null && $photoExt !== null) {
-        $baseDir = getenv('UPLOAD_DIR') ?: (_DIR_ . '/../../uploads/incidents');
+        $baseDir = getenv('UPLOAD_DIR') ?: (__DIR__ . '/../../uploads/incidents');
 
         try {
             if (!is_dir($baseDir) && !@mkdir($baseDir, 0755, true) && !is_dir($baseDir)) {
