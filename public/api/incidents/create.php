@@ -109,9 +109,9 @@ try {
        ]);
    }
 
-   $latitude = (float)$latitudeRaw;
-   $longitude = (float)$longitudeRaw;
-   $personsAffected = (int)$personsRaw;
+   $latitudeRaw = $_POST['gps_latitude'] ?? null;
+   $longitudeRaw = $_POST['gps_longitude'] ?? null;
+   $accuracyRaw = $_POST['gps_accuracy_meters'] ?? null;
 
    if (
        $latitude < -90 || $latitude > 90 ||
